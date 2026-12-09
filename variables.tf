@@ -25,6 +25,9 @@ Optional:
     - mutual_tls_authentication (block):
         - truststore_uri (required)
         - truststore_version (optional)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -51,6 +54,10 @@ EOT
     mutual_tls_authentication = optional(object({
       truststore_uri     = string
       truststore_version = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
     }))
   }))
   # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).

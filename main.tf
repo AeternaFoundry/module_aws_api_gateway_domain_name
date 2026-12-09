@@ -33,5 +33,13 @@ resource "aws_api_gateway_domain_name" "api_gateway_domain_names" {
       truststore_version = mutual_tls_authentication.value.truststore_version
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
